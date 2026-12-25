@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дмитрий Майоров · Game Builder</title>
+<meta name="description" content="Дмитрий Майоров. Портфолио Game Builder — коопы, стратегии, прототипы и игры с геймджемов.">
+<meta property="og:title" content="Дмитрий Майоров · Game Builder">
+<meta property="og:description" content="Bonk Field, Dungeon Again, Football Legends и другие мои игры.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://dimonmaiorov.github.io/game-builder/assets/hit.webp">
+<meta property="og:url" content="https://dimonmaiorov.github.io/game-builder/">
+<link rel="icon" href="assets/goof.webp">
+<link rel="preload" as="image" href="assets/hit.webp">
+<style>*{box-sizing:border-box}
+:root{color-scheme:dark;--acid:#bdff60;--muted:#a3a5ab;--line:#292b30;--tone:var(--acid);--bg:#0c0d10}
+html{scroll-behavior:smooth;scroll-padding-top:14px}
+body{margin:0;color:#f8f8f8;background:var(--bg);font:16px/1.5 "Segoe UI",Arial,sans-serif}
+a,button{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+button{border:none;background:none;cursor:pointer;font:inherit;padding:0}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--acid);outline-offset:3px}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+img{display:block;user-select:none;-webkit-user-drag:none}
+.wrap{width:min(92%,1512px);margin-inline:auto}
+header,.brand,nav,.contact,.category,.actions,.btn,.controls,.link,footer,footer a,.topline,#strip,#dots{display:flex;align-items:center}
+header{height:94px;justify-content:space-between}
+.brand{font-size:21px;letter-spacing:-.7px;font-weight:750;line-height:1.15;gap:14px}
+.brand svg{height:35px;width:42px;stroke:none;fill:var(--acid)}
+.brand small,.over,.category,.num{font:700 12px/1.2 'Segoe UI',sans-serif;letter-spacing:1.65px;text-transform:uppercase;color:var(--acid)}
+.brand small{display:block;margin-top:5px;font-size:10px;letter-spacing:2.55px}
+nav{gap:clamp(22px,3vw,52px);font-size:15px;color:#c5c6cb;font-weight:550}
+.contact{gap:10px;font-size:15px;font-weight:550}
+.contact svg{color:var(--acid);width:18px}
+nav a:hover,.contact:hover,footer a:hover{color:var(--acid)}
+#stage{isolation:isolate;position:relative;display:flex;align-items:center;min-height:clamp(470px,min(42vw,62svh),715px);background:#101216;border-radius:22px;overflow:hidden;touch-action:pan-y}
+#visual{position:absolute;inset:0 0 0 auto;width:80%;height:100%;cursor:zoom-in;z-index:-3;background:#0c1015}
+#visual img,.tile img{width:100%;height:100%;object-fit:cover}
+#visual img{position:absolute;inset:0}
+#stage:before,#stage:after{content:"";position:absolute;inset:0;pointer-events:none}
+#stage:before{z-index:-1;background:linear-gradient(90deg,#0d1016 0%,#0d1016 20%,#0d1016eb 29%,#0d1016a8 40%,transparent 61%),linear-gradient(0deg,#080b11b8,transparent 28%)}
+#stage:after{border-radius:inherit;border:1px solid #ffffff19}
+#stage[data-frame=planet] #visual{background:#071026;width:72%}
+#stage[data-frame=planet] #visual img{object-fit:contain;object-position:90% center}
+#stage[data-frame=avatar] #visual{width:64%;background:#a9243c}
+#stage[data-frame=avatar] #visual img{object-position:center 42%}
+#stage[data-frame=flat] #visual,#stage[data-frame=brine] #visual,#stage[data-frame=mirror] #visual{width:69%}
+#stage[data-game=football-legends] #visual{width:65%;background:#101820}
+#stage[data-game=football-legends] #visual img{object-fit:contain;object-position:center}
+#stage[data-game=football-legends]:before{background:linear-gradient(90deg,#0d1016 35%,#0d1016e0 36%,transparent 48%),linear-gradient(0deg,#080b11b8,transparent 22%)}
+.content{padding:42px 0 44px 4.5%;width:43%;pointer-events:none}
+.content p,.content a,.content button{pointer-events:auto}
+.category{gap:12px;color:var(--tone);font-size:11.5px}
+.category i{height:4px;width:4px;border-radius:50%;background:#aaa}
+.category span:last-child{color:#e0e0e1}
+.category svg{width:22px;height:22px}
+h1,h2,h3,p{margin:0}
+h1,h2{font-weight:850;font-family:"Segoe UI",Arial,sans-serif;line-height:.98;letter-spacing:-.047em;text-wrap:balance}
+h1{font-size:clamp(52px,5.2vw,85px);margin:22px 0}
+h1 img{width:min(86%,360px);max-height:clamp(104px,10.5vw,166px);object-fit:contain;object-position:left center;filter:drop-shadow(0 8px 10px #0005)}
+#stage[data-game=granny-vs-demons] h1 img{max-height:148px}
+#desc{font-size:clamp(16px,1.27vw,20px);line-height:1.48;max-width:25em;color:#eeeef0;text-wrap:pretty;text-shadow:0 1px 5px #0007}
+#stage[data-game=football-legends] .content{width:37.5%}
+.actions{gap:12px;margin-top:28px;flex-wrap:wrap}
+.btn{padding:0 22px;gap:10px;min-height:49px;justify-content:center;border-radius:11px;font-size:15px;font-weight:700;transition:transform .2s,filter .2s}
+.btn svg{width:18px}
+.btn:hover,.round:hover{filter:brightness(1.13);transform:translateY(-2px)}
+.btn:active,.round:active{transform:scale(.97)}
+.btn,.round{background:#24272bd9;border:1px solid #ffffff38;backdrop-filter:blur(16px)}
+#visit,#visit[hidden]+.btn{background:var(--tone);color:#0d0f0b;border-color:transparent}
+.controls{position:absolute;right:3.1%;bottom:6%;gap:8px}
+.round{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;transition:.18s;background:#101217a6}
+.round svg{width:19px}
+#dots{gap:6px;margin:0 12px 0 6px}
+#dots button{width:24px;padding:15px 0}
+#dots button:after{content:"";display:block;width:100%;height:4px;background:#ffffff75;border-radius:3px}
+#dots button.selected:after{background:var(--tone)}
+#toggle{width:34px;height:34px}
+#toggle svg{width:14px}
+#shelf{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(10px,1.2vw,20px);margin-top:22px}
+.tile{border-radius:13px;overflow:hidden;position:relative;aspect-ratio:1.4;min-width:0;background:#19191d;isolation:isolate;text-align:left;transition:transform .24s}
+.tile:before,.tile:after{content:"";position:absolute;inset:0;border-radius:inherit}
+.tile:before{background:linear-gradient(0deg,#030405f0,#03040570 38%,transparent 72%)}
+.tile:after{border:1px solid #ffffff1f}
+.tile img{position:absolute;inset:0;z-index:-1;transition:transform .4s,filter .25s;filter:brightness(.85)}
+.tile span{position:absolute;bottom:10%;left:8%;font-size:clamp(14px,1.08vw,18px);font-weight:700;line-height:1.18;letter-spacing:-.02em;text-shadow:0 1px 5px black}
+.tile:hover{transform:translateY(-4px)}
+.tile:hover img,.tile[aria-pressed=true] img{filter:none;transform:scale(1.06)}
+.tile[aria-pressed=true]:after{border:3px solid var(--tone)}
+.tile[aria-pressed=true] span{color:var(--tone)}
+#about,#pipeline,footer{margin-top:clamp(54px,6.2vw,100px);border-top:1px solid var(--line);padding-top:clamp(34px,4vw,70px)}
+#about,#pipeline{display:grid;grid-template-columns:42% 55%;justify-content:space-between}
+h2{font-size:clamp(36px,3.8vw,64px);margin:17px 0}
+.role{font-weight:600;color:var(--muted)}
+.bio{font-size:clamp(17px,1.42vw,23px);color:#e4e6e9;max-width:65ch}
+.bio p+p{margin:16px 0}
+.link{display:inline-flex;font-size:.86em;gap:9px;color:var(--acid);font-weight:600}
+.link:hover{text-decoration:underline}
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin-top:42px}
+.num{display:flex;align-items:center;gap:16px}
+.num:after{content:'';height:1px;flex:1;background:var(--line)}
+h3{font-size:clamp(21px,1.85vw,32px);letter-spacing:-.03em;margin:17px 0 10px}
+article p{color:#c3c6cd;line-height:1.6;font-size:clamp(16px,1.17vw,19px);text-wrap:pretty}
+footer{padding-top:22px;gap:18px}
+#mascot{width:80px;margin-bottom:-16px}
+footer{overflow:hidden}
+footer a{font-size:clamp(21px,2.1vw,36px);font-weight:750;letter-spacing:-.03em;gap:12px}
+footer svg{color:var(--acid);width:27px;height:27px}
+.up{margin-left:auto;font-size:16px;color:var(--muted)}
+dialog{background:#07080afc;color:white;width:100vw;max-width:none;height:100dvh;max-height:none;padding:0;border:0;overflow:hidden}
+body:has(dialog[open]){overflow:hidden}
+.viewer{position:relative;display:grid;grid-template-rows:66px 1fr 90px;height:100%}
+.topline{padding:0 3vw;gap:16px;font-size:19px}
+#count{font-size:14px;color:#bec0c4;font-variant-numeric:tabular-nums}
+#exit{margin-left:auto}
+#screen{position:relative;min-height:0;touch-action:pan-y pinch-zoom}
+#screen img{position:absolute;width:100%;height:100%;object-fit:contain}
+.viewer>.prev,.viewer>.next{position:absolute;top:calc(50% - 24px);width:50px;height:50px}
+.viewer>.prev{left:2vw}.viewer>.next{right:2vw}
+#strip{justify-content:center;gap:12px}
+#strip button{height:min(6.7vh,65px);width:min(15vw,100px);overflow:hidden;border-radius:7px;opacity:.65}
+#strip img{width:100%;height:100%;object-fit:cover}
+#strip button.selected{outline:2px solid var(--tone);outline-offset:2px;opacity:1}
+@media(min-width:901px) and (max-width:1130px){
+ .wrap{width:94%}.btn{padding:0 14px;font-size:14px}.content{width:45%;padding-left:3.4%}.controls{right:2.5%}
+ #stage[data-game=football-legends] .content{width:39%}
+ .tile span{left:6%;font-size:13px}.category{gap:8px;font-size:10.5px}
+}
+@media(max-width:900px){
+ .wrap{width:92%}header{height:78px}nav{display:none}
+ #stage{display:block;min-height:0;border-radius:17px}
+ #stage #visual,#stage[data-game] #visual,#stage[data-frame] #visual{position:relative;inset:auto;display:block;width:100%;aspect-ratio:16/9;height:auto;z-index:0}
+ #stage #visual img{object-position:center}
+ #stage:before,#stage[data-game]:before{display:none}
+ #stage{background:#16191e}
+ #stage .content,#stage[data-game] .content{width:100%;padding:22px 5% 26px;position:relative}
+ .controls{right:4%;top:calc(51.75vw - 56px);bottom:auto}
+ h1{font-size:44px;margin:12px 0}
+ h1 img,#stage[data-game=granny-vs-demons] h1 img{width:180px;max-height:78px}
+ #desc{max-width:53ch;font-size:16px}
+ .actions{margin-top:20px}
+ #shelf{grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+ .tile{aspect-ratio:1.95}
+ .tile span{font-size:16px}
+ #about,#pipeline{grid-template-columns:1fr;gap:26px}
+ .cases{margin-top:32px}
+ .viewer>.prev,.viewer>.next{top:auto;bottom:100px}
+}
+@media(max-width:580px){
+ header{height:72px}.brand{font-size:18px;gap:10px}.brand svg{width:33px}.brand small{font-size:9px;letter-spacing:2px;margin-top:3px}
+ .contact span{display:none}.contact{padding:10px;border:1px solid #393b3e;border-radius:50%}
+ .category{font-size:10px;gap:7px}.category svg{width:18px}
+ .actions{gap:8px}.btn{font-size:14px;min-height:44px;gap:7px;padding:0 13px}.btn svg{width:16px}
+ .controls{top:calc(51.75vw - 47px);gap:6px;left:4%}.round{width:35px;height:35px}
+ #dots{margin-right:auto;gap:4px}#dots button{width:15px}
+ #desc{font-size:15px;line-height:1.43}
+ #shelf{gap:10px;grid-template-columns:repeat(2,1fr);margin-top:14px}
+ .tile{aspect-ratio:1.97;border-radius:10px}.tile span{font-size:14px}
+ h1{font-size:35px;letter-spacing:-.04em}
+ .topline{font-size:16px;padding:0 5vw}
+ .viewer>.prev,.viewer>.next{width:42px;height:42px}
+ .viewer>.prev{left:5vw}.viewer>.next{right:5vw}
+ footer{gap:10px}#mascot{width:48px;margin-bottom:-8px}footer a{font-size:17px;gap:4px}.up{font-size:12px}footer svg{width:17px}
+}
+@media(max-width:370px){.btn{font-size:13px;padding:0 10px}.up{display:none}.tile span{font-size:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+@media(min-width:901px){#visual{mask-image:linear-gradient(90deg,transparent,#000 15%)}#stage[data-game=football-legends] #visual{mask-image:linear-gradient(90deg,transparent,#000 10%)}}
+
+#stage[data-game=post-soviet-life-simulator] h1{font-size:clamp(44px,4.2vw,68px);text-wrap:balance}
+#stage[data-game=dungeon-again] #desc{font-size:clamp(16px,1.2vw,19px)}
+#pipeline .bio p:last-child,#about .bio p:last-child{margin-bottom:0}
+.tile span{max-width:90%}
+@media(min-width:901px){
+ #stage[data-game=dungeon-again] .content{padding-block:26px}
+ #stage[data-game=dungeon-again] h1{font-size:clamp(44px,4.5vw,76px);margin:16px 0}
+ #stage[data-game=dungeon-again] .actions{margin-top:19px}
+ #stage[data-game=war-legends] #visual img{object-position:center 15%}
+ #stage[data-game=post-soviet-life-simulator] #visual{width:72%}
+}
+@media(max-width:900px){
+ #stage[data-game=post-soviet-life-simulator] h1{font-size:clamp(30px,6vw,42px)}
+ #shelf{grid-template-columns:repeat(4,1fr)}
+ .tile{aspect-ratio:1.55}.tile span{font-size:14px}
+}
+@media(max-width:580px){
+ #shelf{grid-template-columns:repeat(2,1fr)}.tile{aspect-ratio:1.96}
+ #stage[data-game=dungeon-again] #desc{font-size:15px}
+ .tile:last-child{grid-column:span 2;aspect-ratio:4.15}.tile:last-child span{left:4%}
+ .tile:last-child img{object-position:center 45%}
+}
+#jams{margin-top:clamp(34px,4.2vw,70px);border-block:1px solid var(--line);padding-block:26px 18px}
+#jams+#about{margin-top:0;border-top:0}
+.jamline,#jams a,#jams summary{display:flex;align-items:center;gap:8px}
+.jamline{justify-content:space-between;flex-wrap:wrap}
+.jamline h2{font-size:clamp(28px,2.4vw,40px);margin:0;line-height:1.15}
+#jams svg{width:15px;height:15px}
+#jams a{width:fit-content}
+#jams a:hover{text-decoration:underline;text-underline-offset:4px}
+.profile,.award,#jams summary{color:var(--acid);font-size:15px;font-weight:600}
+.jamrole{color:#bbbdc4;margin-top:8px}
+.awards{display:grid;grid-template-columns:1fr 1fr;gap:18px 4%;margin:24px 0 16px}
+.awards>div:nth-child(n+3){border-top:1px solid var(--line);padding-top:14px}
+.awards p{font-size:15px;color:#c7c9ce;margin-top:6px;max-width:60ch}
+.jamtitle{line-height:1.26;text-wrap:pretty}
+.jamtitle{font-size:clamp(18px,1.48vw,25px);font-weight:720;letter-spacing:-.03em}
+.award{margin:.25em 0;font-size:clamp(14px,1.05vw,17px)}
+#jams small{display:block;color:#a7aab2;font-size:14px}
+#jams .award svg{display:none}
+#jams summary{width:fit-content;cursor:pointer;list-style:none;padding-block:9px}
+#jams summary::-webkit-details-marker{display:none}
+details:not([open]) summary span+span,details[open] summary span:first-child{display:none}
+#jams summary svg{transform:rotate(90deg)}
+#jams details[open] summary svg{transform:rotate(270deg)}
+.extras{display:grid;grid-template-columns:1fr 1fr;gap:0 36px}
+#jams a.extra{border-top:1px solid var(--line);width:100%;padding:14px 0;justify-content:space-between}
+#jams a.extra:hover{text-decoration:none;color:var(--acid)}
+.extra strong{font-weight:650}.extra small{margin-top:4px}.extra svg{color:var(--acid)}
+@media(max-width:900px){
+.awards,.extras{grid-template-columns:1fr;gap:0}
+.awards{margin:13px 0 0}.awards>div{padding-block:12px}
+.awards>div+div{border-left:0;padding-left:0;border-top:1px solid var(--line)}
+.jamrole{font-size:15px}
+}
+@media(min-width:901px) and (max-width:1070px){nav{gap:15px;font-size:14px}.contact{font-size:14px}.brand{font-size:19px}}
+
+@media(min-width:901px){.extras{grid-template-columns:repeat(3,1fr)}}
+.jamgrid{display:grid;grid-template-columns:45% minmax(0,1fr);gap:4%;align-items:start;margin-top:24px}
+.jamgrid .awards,.jamgrid .extras{display:block;margin:0}
+.jamgrid .awards>div{padding:0 0 14px}
+.jamgrid .awards>div+div{padding-top:14px;border-top:1px solid var(--line)}
+.jamgrid .jamtitle{font-size:clamp(17px,1.35vw,22px)}
+.jamgrid .awards p{margin-top:5px}
+#jamhome{min-width:0;position:sticky;top:24px}
+#jamdeck{min-width:0;display:grid;gap:12px}
+#jamphoto{background:#08090b;position:relative;display:grid;place-items:center;overflow:hidden;aspect-ratio:16/9;border:1px solid #ffffff20;border-radius:14px;cursor:zoom-in;touch-action:pan-y pinch-zoom;width:100%}
+#jamphoto img{width:100%;height:100%;position:absolute;object-fit:contain}
+#jamphoto img.tiny{max-width:330px;max-height:264px}
+#jamphoto img.medium{max-width:820px;max-height:540px}
+.jamcontrol{display:flex;align-items:center;gap:9px}
+.jamcontrol strong{font-size:clamp(15px,1.25vw,21px);line-height:1.15;letter-spacing:-.03em}
+#jamcount{margin-left:auto;color:var(--muted);font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.jamcontrol .round{height:36px;width:36px;flex-shrink:0}
+#jamthumbs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+#jamthumbs button{position:relative;aspect-ratio:1.55;border-radius:7px;overflow:hidden;opacity:.75}
+#jamthumbs button[aria-pressed=true]{outline:2px solid var(--acid);outline-offset:1px;opacity:1}
+#jamthumbs button:hover{opacity:1}
+#jamthumbs img{width:100%;height:100%;object-fit:cover}
+#jammodal #jamdeck{height:100dvh;grid-template-rows:minmax(0,1fr) auto auto;padding:16px 3vw 22px}
+#jammodal #jamphoto{height:100%;aspect-ratio:auto;cursor:zoom-out;border:0}
+#jammodal #jamthumbs{width:min(100%,720px);margin:auto}
+#jammodal .jamcontrol{width:min(100%,900px);margin:auto}
+#jammodal .round{background:#292c30}
+#jammodal #jamthumbs button{max-height:11dvh}
+@media(max-width:900px){
+.jamgrid{grid-template-columns:100%;gap:24px}
+#jamhome{grid-row:1;position:static}
+.jamgrid .awards p{font-size:14px}
+}
+@media(max-width:520px){
+.jamcontrol{gap:6px}.jamcontrol .round{width:32px;height:32px}
+#jamcount{font-size:12px}#jamthumbs{gap:5px}#jamthumbs button{aspect-ratio:1.15}
+#jamdeck{gap:10px}
+}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0"><defs>
+<symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l14-8z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></symbol>
+<symbol id="zoom" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+<symbol id="images" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9" r="1.25"/><path d="m3 17 4-4 3 3 5-6 6 6"/></symbol>
+<symbol id="left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></symbol>
+<symbol id="pad" viewBox="0 0 24 24"><path d="M8 6h8c3-2 5 1 6 7s-2 8-6 2H8c-4 6-7 4-6-2s3-9 6-7zM6 10.5h4M8 8.5v4M15 11.5h.3M18 9.5h.3"/></symbol>
+</defs></svg>
+<header id="top" class="wrap">
+<a class="brand" href="#top"><svg viewBox="0 0 13 11" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3 0h1v1H3zm6 0h1v1H9zM4 1h1v1H4zm4 0h1v1H8zM3 2h7v1h1v1h1v1h1v4h-2V7h-1v2H3V7H2v2H0V5h1V4h1V3h1zm0 2v2h2V4zm5 0v2h2V4zM2 9h2v1H2zm7 0h2v1H9zM1 10h2v1H1zm9 0h2v1h-2z"/></svg>
+<span>Дмитрий Майоров<small>Game Builder</small></span></a>
+<nav><a href="#games">Игры</a><a href="#jams">Джемы</a><a href="#about">Обо мне</a><a href="#pipeline">ИИ-пайплайны</a></nav>
+<a class="contact" href="mailto:robinzon787@gmail.com" aria-label="Написать на robinzon787@gmail.com"><svg><use href="#mail"/></svg><span>robinzon787@gmail.com</span></a>
+</header>
+<main>
+<section id="games" class="wrap" aria-label="Портфолио игр">
+<div id="stage">
+<button id="visual" aria-label="Развернуть изображение"></button>
+<div class="content" aria-live="polite">
+<div class="category"><svg><use href="#pad"/></svg><span id="genre"></span><i></i><span id="tech"></span></div>
+<h1></h1><p id="desc"></p>
+<div class="actions"><a id="visit" class="btn" target="_blank" rel="noopener"></a>
+<button id="gallery" class="btn"><svg><use href="#images"/></svg><span></span></button></div>
+</div>
+<div class="controls">
+<button class="round" id="toggle" aria-label="Остановить показ"></button>
+<div id="dots"></div>
+<button class="round prev" aria-label="Предыдущий кадр"><svg><use href="#left"/></svg></button>
+<button class="round next" aria-label="Следующий кадр"><svg><use href="#right"/></svg></button>
+<button class="round" id="expand" aria-label="На весь экран"><svg><use href="#zoom"/></svg></button>
+</div></div>
+<div id="shelf" role="group" aria-label="Выбрать игру"></div>
+</section>
+<section class="wrap" id="jams">
+<div class="jamline"><h2>Геймджемы</h2><a class="profile" target="_blank" rel="noopener" href="https://gigachads-production.itch.io/">Gigachads Production на itch.io<svg aria-hidden="true"><use href="#out"/></svg></a></div>
+<p class="jamrole">На джемах я разработчик в команде Gigachads Production.</p>
+<div class="jamgrid"><div class="jamlist"><div class="awards"><div><a class="jamtitle" target="_blank" rel="noopener" href="https://naspeh.tech/games/gigachads_production/u-menya-net-problem-krome-druga-zapertogo-na-sklade-kishashchem-zombi">У меня нет проблем, кроме друга, запертого на складе, кишащем зомби<svg aria-hidden="true"><use href="#out"/></svg></a><p>Переключаешься между камерами и ведёшь отряд из трёх бойцов на выручку другу.</p></div><div><a class="jamtitle" target="_blank" rel="noopener" href="https://gigachads-production.itch.io/have-no-problems-except-my-head">У меня нет проблем, кроме моей башки<svg aria-hidden="true"><use href="#out"/></svg></a><p>У робота оторвали голову. Теперь смотришь на мир через камеры завода и взламываешь терминалы.</p></div><div><a class="jamtitle" target="_blank" rel="noopener" href="https://gigachads-production.itch.io/when-dream-about-space">Когда хотели в космос<svg aria-hidden="true"><use href="#out"/></svg></a><a class="award" target="_blank" rel="noopener" href="https://itch.io/jam/sibgamejam-may-2024/rate/2701679">Приз зрительских симпатий<svg aria-hidden="true"><use href="#out"/></svg></a><small>Siberian Game Jam · май 2024</small></div><div><a class="jamtitle" target="_blank" rel="noopener" href="https://gigachads-production.itch.io/detective-hat">Детектив Шляпа<svg aria-hidden="true"><use href="#out"/></svg></a><a class="award" target="_blank" rel="noopener" href="https://itch.io/jam/sibgamejam-nov-2024/rate/3086446">3-е место в основном зачёте<svg aria-hidden="true"><use href="#out"/></svg></a><small>Siberian Game Jam · ноябрь 2024</small></div></div>
+<details><summary><span>Ещё 3 игры</span><span>Свернуть</span><svg><use href="#right"/></svg></summary>
+<div class="extras"><a class="extra" target="_blank" rel="noopener" href="https://gigachads-production.itch.io/gladiator-bobas"><span><strong>Гладиатор Бобас</strong><small>Швыряешь гладиаторов в катапульту и отправляешь их в космос.</small></span><svg aria-hidden="true"><use href="#out"/></svg></a><a class="extra" target="_blank" rel="noopener" href="https://gigachads-production.itch.io/drive-2"><span><strong>Drive 2</strong><small>Гонишься за похитителями пса по кличке Шавуха.</small></span><svg aria-hidden="true"><use href="#out"/></svg></a><a class="extra" target="_blank" rel="noopener" href="https://gigachads-production.itch.io/planet-of-legends"><span><strong>Planet Of Legends</strong><small>Хакатон «Синеус». Выживаешь на чужой планете после крушения корабля.</small></span><svg aria-hidden="true"><use href="#out"/></svg></a></div></details></div>
+<div id="jamhome"><div id="jamdeck" role="group" aria-label="Галерея джемов">
+<button id="jamphoto" aria-label="Развернуть скриншот"></button>
+<div class="jamcontrol"><strong id="jamname" aria-live="polite"></strong><small id="jamcount"></small>
+<button class="round" id="jback" aria-label="Предыдущий скриншот"><svg><use href="#left"/></svg></button>
+<button class="round" id="jnext" aria-label="Следующий скриншот"><svg><use href="#right"/></svg></button>
+<button class="round" id="jsize" aria-label="На весь экран"><svg><use href="#zoom"/></svg></button></div>
+<div id="jamthumbs"></div></div></div></div></section>
+<dialog id="jammodal" aria-label="Скриншоты с джемов"></dialog><section id="about" class="wrap">
+<div><div class="over">Обо мне</div><h2>Дмитрий Майоров</h2><p class="role">Game Builder &nbsp; / &nbsp; Unity, C# и Godot</p></div>
+<div class="bio"><p>Геймдев — моя жизнь. Делаю игры со школы, с 2012 года. В 2022-м пришёл в Gear Games Unity-разработчиком. Сейчас я продуктовый руководитель нескольких игр. Работаю над War Legends и продюсирую Football Legends.</p><p>В свободное время у меня всё тот же геймдев. Сегодня делаю данжен с монстро-девочками, завтра разбираюсь, как заставить армию игрушек воевать на ковре.</p></div>
+</section>
+<section id="pipeline" class="wrap"><div><div class="over">AI-assisted gamedev</div><h2>Как я работаю с ИИ</h2></div><div class="bio"><p>Практикую разные подходы к AI-assisted разработке. От ручного промптинга, где сам после каждой итерации иду в билд и тестирую фичу, до почти автономных пайплайнов, где агенты пишут код, собирают игру и гоняют тесты.</p><p>За годы в геймдеве я научился выстраивать архитектуру так, чтобы быстро пробовать новые механики. Могу сам придумать фичу, разобраться, как реализовать её технически, и довести до ума графику, анимации и геймфил.</p></div></section>
+</main>
+<footer class="wrap"><img id="mascot" alt=""><a href="mailto:robinzon787@gmail.com">robinzon787@gmail.com <svg><use href="#out"/></svg></a><a class="up" href="#top">Наверх ↑</a></footer>
+<dialog aria-label="Игровая галерея"><div class="viewer">
+<div class="topline"><strong></strong><span id="count"></span><button class="round" id="exit" aria-label="Закрыть"><svg><use href="#close"/></svg></button></div>
+<div id="screen"></div>
+<button class="round prev" aria-label="Предыдущий кадр"><svg><use href="#left"/></svg></button>
+<button class="round next" aria-label="Следующий кадр"><svg><use href="#right"/></svg></button>
+<div id="strip"></div></div></dialog>
+<script>const games=[{"id": "bonk-field", "name": "Bonk Field", "logo": "logo", "tag": "Кооп на двоих", "tech": "Unity", "frames": ["hit", "planet", "truck", "crowd"], "text": "Замочи 100 000 чудиков, которые любят боль! Прокачивай кулаки, нанимай грузчиков и строй конвейеры. Зачисти всю планету в одиночку или вдвоём с другом.", "link": "https://dimonmaiorov.github.io/bonk-field-pitch/ru.html#trailer", "action": "Смотреть трейлер", "color": "#c1fa63"}, {"id": "dungeon-again", "name": "Dungeon Again", "tag": "Данжен-RPG", "tech": "Godot", "frames": ["brine", "mirror", "d1", "d2"], "cover": "d1", "text": "Мой первый проект под Steam. Данжен-RPG с сочными монстро-девочками в роли врагов. Открыл страницу в Steam, собираю виши без бюджета на маркетинг. Тестирую с друзьями, по их фидбеку докручиваю бои.", "link": "https://store.steampowered.com/app/3807450/Dungeon_Again/", "action": "В Steam", "color": "#ffb357"}, {"id": "football-legends", "name": "Football Legends", "tag": "Футбольный менеджер", "tech": "Unity", "frames": ["match", "home", "squad", "field", "cup"], "cover": "home", "text": "Продюсирую проект в Gear Games. Делаю футбольный менеджер и выстраиваю весь цикл на ИИ-агентах, от первой спеки до сборки и автотестов клиента и сервера.", "color": "#adf557"}, {"id": "war-legends", "name": "War Legends", "tag": "Мобильная RTS", "tech": "Gear Games", "frames": ["battle", "base", "spell"], "text": "Работаю над классической RTS для мобилок с добычей ресурсов, строительством базы и микроконтролем каждого юнита. Больше миллиона скачиваний в Google Play.", "link": "https://play.google.com/store/apps/details?id=com.geargames.warlegends.rts.strategy.game&hl=ru", "action": "Google Play", "color": "#ffd37a"}, {"id": "post-soviet-life-simulator", "name": "Post-Soviet Life Simulator", "tag": "Симулятор быта", "tech": "Unity", "frames": ["flat", "plant", "yard"], "text": "Делаем симулятор жизни работяги, который копит на айфон. Днём пашешь на заводе, вечером жаришь картошку и решаешь, на что слить зарплату. В планах кооп на четверых.", "color": "#ffbc78"}, {"id": "toyrts", "name": "ToyRTS", "tag": "Стратегия", "tech": "Unity", "frames": ["toy"], "text": "Делаю RTS про войну игрушек на ковре.", "color": "#ffdb75"}, {"id": "granny-vs-demons", "name": "Granny vs Demons", "logo": "granny", "tag": "Мобильный экшен", "tech": "Unity", "frames": ["avatar"], "text": "Руководил проектом. До релиза не дошли.", "link": "https://dimonmaiorov.github.io/granny-vs-demons-pitch/index.html", "action": "Открыть питч", "color": "#ff93b4"}], media={"hit": "assets/hit.webp", "planet": "assets/planet.webp", "truck": "assets/truck.webp", "crowd": "assets/crowd.webp", "brine": "assets/brine.gif", "mirror": "assets/mirror.gif", "d1": "assets/d1.jpeg", "d2": "assets/d2.jpeg", "match": "assets/match.jpeg", "home": "assets/home.jpeg", "squad": "assets/squad.jpeg", "field": "assets/field.jpeg", "cup": "assets/cup.jpeg", "battle": "assets/battle.jpeg", "base": "assets/base.jpeg", "spell": "assets/spell.jpeg", "flat": "assets/flat.jpeg", "plant": "assets/plant.jpeg", "yard": "assets/yard.jpeg", "toy": "assets/toy.jpeg", "avatar": "assets/avatar.jpeg", "logo": "assets/logo.webp", "granny": "assets/granny.png", "goof": "assets/goof.webp", "jam-0-0": "assets/jam-0-0.jpeg", "jam-0-1": "assets/jam-0-1.jpeg", "jam-0-2": "assets/jam-0-2.jpeg", "jam-0-3": "assets/jam-0-3.jpeg", "jam-0-4": "assets/jam-0-4.jpeg", "jam-0-5": "assets/jam-0-5.jpeg", "jam-0-6": "assets/jam-0-6.jpeg", "jam-1-0": "assets/jam-1-0.jpeg", "jam-2-0": "assets/jam-2-0.jpeg", "jam-2-1": "assets/jam-2-1.png", "jam-2-2": "assets/jam-2-2.png", "jam-2-3": "assets/jam-2-3.png", "jam-2-4": "assets/jam-2-4.png", "jam-2-5": "assets/jam-2-5.png", "jam-3-0": "assets/jam-3-0.png", "jam-3-1": "assets/jam-3-1.png", "jam-3-2": "assets/jam-3-2.png", "jam-3-3": "assets/jam-3-3.png", "jam-3-4": "assets/jam-3-4.png", "jam-4-0": "assets/jam-4-0.jpeg", "jam-5-0": "assets/jam-5-0.png", "jam-5-1": "assets/jam-5-1.png", "jam-5-2": "assets/jam-5-2.png", "jam-5-3": "assets/jam-5-3.png", "jam-5-4": "assets/jam-5-4.png", "jam-5-5": "assets/jam-5-5.png", "jam-5-6": "assets/jam-5-6.png", "jam-6-0": "assets/jam-6-0.jpeg"};
+const $=q=>document.querySelector(q), $$=q=>Array.from(document.querySelectorAll(q))
+const stage=$('#stage'), shelf=$('#shelf'), dialog=$('dialog:not(#jammodal)'), visual=$('#visual')
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+let game,frame=0,timer=null
+const pad=n=>String(n).padStart(2,'0')
+const icon=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>'
+function makeImg(key,alt=''){
+ const im=new Image()
+ im.alt=alt
+ im.src=media[key]
+ im.draggable=false
+ return im
+}
+function control(parent,label,fn){
+ const b=document.createElement('button')
+ b.setAttribute('aria-label',label)
+ b.onclick=fn
+ parent.append(b)
+ return b
+}
+function animate(el,from){
+ if(!reduced.matches)el.animate([from,{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.7,.25,1)'})
+}
+function play(on){
+ clearInterval(timer)
+ timer=on?setInterval(()=>showFrame(frame+1),6500):null
+ $('#toggle').innerHTML=icon(on?'pause':'play')
+ $('#toggle').setAttribute('aria-label',on?'Остановить показ':'Включить показ кадров')
+}
+function showFrame(n){
+ const total=game.frames.length
+ frame=(n+total)%total
+ const k=game.frames[frame]
+ stage.dataset.frame=k
+ const img=makeImg(k,game.name)
+ visual.replaceChildren(img)
+ animate(img,{transform:'scale(1.035)',opacity:.42})
+ $('#count').textContent=pad(frame+1)+' / '+pad(total)
+ for(const id of ['#dots','#strip']){
+  $$(id+' button').forEach((b,i)=>{
+   b.classList.toggle('selected',i===frame)
+   b.setAttribute('aria-pressed',String(i===frame))
+  })
+ }
+ if(dialog.open)showBig()
+}
+function go(n){
+ play(false)
+ showFrame(n)
+}
+function select(index){
+ play(false)
+ game=games[index]
+ stage.dataset.game=game.id
+ document.documentElement.style.setProperty('--tone',game.color)
+ $('#genre').textContent=game.tag
+ $('#tech').textContent=game.tech
+ if(game.logo)$('h1').replaceChildren(makeImg(game.logo,game.name))
+ else $('h1').textContent=game.name
+ $('#desc').textContent=game.text
+ const visit=$('#visit')
+ visit.hidden=!game.link
+ if(game.link){
+  visit.href=game.link
+  visit.innerHTML=icon(index===0?'play':'out')+game.action
+ }else visit.removeAttribute('href')
+ const multi=game.frames.length>1
+ $('#gallery span').textContent=multi?'Галерея':'Развернуть'
+ $$('.prev,.next,#toggle,#dots,#strip').forEach(el=>el.hidden=!multi)
+ $('#dots').replaceChildren()
+ $('#strip').replaceChildren()
+ game.frames.forEach((key,i)=>{
+  const label='Кадр '+(i+1)
+  control($('#dots'),label,()=>go(i))
+  control($('#strip'),label,()=>go(i)).append(makeImg(key))
+ })
+ $$('.tile').forEach((b,i)=>b.setAttribute('aria-pressed',String(index===i)))
+ $('.topline strong').textContent=game.name
+ showFrame(0)
+ animate($('.content'),{transform:'translateY(12px)',opacity:0})
+}
+function showBig(){
+ const img=makeImg(game.frames[frame],game.name)
+ $('#screen').replaceChildren(img)
+ animate(img,{opacity:.35,transform:'scale(.982)'})
+}
+function expand(){
+ play(false)
+ dialog.showModal()
+ showBig()
+}
+games.forEach((g,i)=>{
+ const b=control(shelf,g.name,()=>{
+  if(game===g)go(0)
+  else select(i)
+  if(stage.getBoundingClientRect().top < -12)stage.scrollIntoView({block:'start'})
+ })
+ b.className='tile'
+ const name=document.createElement('span')
+ name.textContent=g.name
+ b.append(makeImg(g.cover||g.frames[0]),name)
+})
+$('#mascot').src=media.goof
+$$('#gallery,#visual,#expand').forEach(b=>b.onclick=expand)
+$('#exit').onclick=()=>dialog.close()
+dialog.onclose=()=>$('#screen').replaceChildren()
+$$('.prev').forEach(b=>b.onclick=()=>go(frame-1))
+$$('.next').forEach(b=>b.onclick=()=>go(frame+1))
+$('#toggle').onclick=()=>play(!timer)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)play(false)})
+document.addEventListener('keydown',e=>{
+ if($('#jammodal').open||e.altKey||e.ctrlKey||e.metaKey)return
+ if(!dialog.open&&stage.getBoundingClientRect().bottom<0)return
+ if(!['ArrowLeft','ArrowRight'].includes(e.key))return
+ e.preventDefault()
+ const delta=e.key==='ArrowRight'?1:-1
+ if(!dialog.open&&e.target.classList.contains('tile')){
+  const index=(games.indexOf(game)+delta+games.length)%games.length
+  $$('.tile')[index].focus({preventScroll:true})
+  $$('.tile')[index].click()
+ }else go(frame+delta)
+})
+for(const el of [visual,$('#screen')]){
+ let start=null
+ el.addEventListener('touchstart',e=>start=e.touches.length===1?e.touches[0]:null,{passive:true})
+ el.addEventListener('touchend',e=>{
+  if(!start)return
+  const dx=e.changedTouches[0].clientX-start.clientX
+  const dy=e.changedTouches[0].clientY-start.clientY
+  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5){
+   if(e.cancelable)e.preventDefault()
+   go(frame+(dx>0?-1:1))
+  }
+  start=null
+ })
+}
+select(Math.max(0,games.findIndex(g=>g.id===location.hash.slice(1))))
+
+const jamdata=[{"label": "Склад с зомби", "frames": ["jam-0-0", "jam-0-1", "jam-0-2", "jam-0-3", "jam-0-4", "jam-0-5", "jam-0-6"]}, {"label": "Кроме моей башки", "frames": ["jam-1-0"]}, {"label": "Когда хотели в космос", "frames": ["jam-2-0", "jam-2-1", "jam-2-2", "jam-2-3", "jam-2-4", "jam-2-5"]}, {"label": "Детектив Шляпа", "frames": ["jam-3-0", "jam-3-1", "jam-3-2", "jam-3-3", "jam-3-4"]}, {"label": "Гладиатор Бобас", "frames": ["jam-4-0"]}, {"label": "Drive 2", "frames": ["jam-5-0", "jam-5-1", "jam-5-2", "jam-5-3", "jam-5-4", "jam-5-5", "jam-5-6"]}, {"label": "Planet Of Legends", "frames": ["jam-6-0"]}];
+const jphoto=$('#jamphoto'), deck=$('#jamdeck'), jmodal=$('#jammodal')
+let currentJam=0, shot=0
+const jlinks=$$('.jamlist .jamtitle,.jamlist .extra')
+function jamShow(i,n){
+ currentJam=i
+ shot=n
+ const item=jamdata[i], img=makeImg(item.frames[n],item.label)
+ img.onload=()=>{
+  if(img.naturalWidth<240)img.classList.add('tiny')
+  else if(img.naturalWidth<600)img.classList.add('medium')
+ }
+ jphoto.replaceChildren(img)
+ animate(img,{opacity:.35,transform:'scale(1.02)'})
+ $('#jamname').textContent=item.label
+ $('#jamcount').textContent=pad(n+1)+' / '+pad(item.frames.length)
+ $$('#jamthumbs button').forEach((btn,idx)=>btn.setAttribute('aria-pressed',String(idx===i)))
+}
+function jamStep(direction){
+ let next=shot+direction, i=currentJam
+ if(next<0){
+  i=(i+jamdata.length-1)%jamdata.length
+  next=jamdata[i].frames.length-1
+ }else if(next>=jamdata[i].frames.length){
+  i=(i+1)%jamdata.length
+  next=0
+ }
+ jamShow(i,next)
+}
+jamdata.forEach((g,i)=>{
+ const b=control($('#jamthumbs'),g.label,()=>jamShow(i,0))
+ b.title=g.label
+ b.append(makeImg(g.frames[0]))
+ jlinks[i].addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)').matches&&!jmodal.open&&currentJam!==i)jamShow(i,0)})
+ jlinks[i].onfocus=()=>{if(!jmodal.open&&currentJam!==i)jamShow(i,0)}
+})
+function jamResize(){
+ if(jmodal.open){jmodal.close();return}
+ play(false)
+ $('#jamhome').style.minHeight=deck.offsetHeight+'px'
+ jmodal.append(deck)
+ $('#jsize').innerHTML=icon('close')
+ $('#jsize').setAttribute('aria-label','Закрыть')
+ jmodal.showModal()
+ $('#jsize').focus({preventScroll:true})
+}
+jmodal.onclose=()=>{
+ $('#jamhome').append(deck)
+ $('#jamhome').style.minHeight=''
+ $('#jsize').innerHTML=icon('zoom')
+ $('#jsize').setAttribute('aria-label','На весь экран')
+ $('#jsize').focus({preventScroll:true})
+}
+$('#jback').onclick=()=>jamStep(-1)
+$('#jnext').onclick=()=>jamStep(1)
+$('#jsize').onclick=jphoto.onclick=jamResize
+deck.addEventListener('keydown',e=>{
+ if(!['ArrowLeft','ArrowRight'].includes(e.key))return
+ e.preventDefault()
+ e.stopPropagation()
+ jamStep(e.key==='ArrowLeft'?-1:1)
+})
+let jtouch
+jphoto.addEventListener('touchstart',e=>jtouch=e.touches.length===1?e.touches[0]:null,{passive:true})
+jphoto.addEventListener('touchend',e=>{
+ if(!jtouch)return
+ const dx=e.changedTouches[0].clientX-jtouch.clientX,dy=e.changedTouches[0].clientY-jtouch.clientY
+ if(Math.abs(dx)>40&&Math.abs(dx)>1.5*Math.abs(dy)){
+  if(e.cancelable)e.preventDefault()
+  jamStep(dx<0?1:-1)
+ }
+ jtouch=null
+})
+jamShow(0,0)
+</script>
+</body></html>
+
